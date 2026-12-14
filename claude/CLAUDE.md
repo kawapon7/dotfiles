@@ -30,6 +30,13 @@
 - 作業フォルダの進み具合は PROGRESS.md（冒頭に「▶ 次にやること」）。「次の作業」と聞かれた時・区切り・計画を立てた時は progress スキルを使う。無ければ計画時か最初の区切りで作る（HIBIKI は除く）。
 - 記録は毎日 2:45 に `~/dev/black_note/ops/scripts/daily-note.sh` が前日分を自動で書く（音声チャットは 2:30 に `notes/voice-chat/` へ取りこむ）。ボスが「メモして」と言った時だけその場で `~/dev/black_note/notes/<mini か air>/YYYY-MM-DD.md` に書く（先に `git pull --ff-only`）。HIBIKI の話は書かず HANDOVER へ。
 
+## 4. Codex が読む時の読み替え（Claude Code は読み飛ばしてよい）
+このファイルは Codex も `~/.codex/AGENTS.md` として読む。Claude 専用の言葉は次のように読み替える。
+- `/clear` → 今のスレッドを閉じて新しいスレッドを立てる。1タスク1スレッド。区切りで PROGRESS.md を更新してから閉じる。
+- サブエージェント・ScheduleWakeup・スキルの「Using ...」宣言 → そのまま Codex の同等の機能に読み替える。無ければ無視してよい。
+- スキル: `progress`・`right-size`・`secret-guard` は Codex にも共有済み（`~/.codex/skills/`）。着手時は right-size、git や秘密情報に触れる時は secret-guard を使う。
+- フォルダの `AGENTS.md` があれば先に読む。`CLAUDE.md` は Claude 用なので読まなくてよい。
+
 ---
 
 # 私について

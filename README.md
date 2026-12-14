@@ -53,3 +53,14 @@ cd ~/dotfiles && git pull && ./claude/sync.sh pull
 ```bash
 ln -sfn ~/dotfiles/claude/CLAUDE.md ~/.codex/AGENTS.md
 ```
+
+## スキルの共有（Claude と Codex）
+
+`claude/skills/` のスキルは `~/.claude/skills/` と `~/.codex/skills/` の両方にリンクする（`codex` スキルは Claude 専用なので Codex には張らない）。
+スキルを足した時・新しいマシンでは:
+
+```bash
+cd ~/dotfiles/claude && ./sync.sh skills
+```
+
+`./sync.sh link` は settings.json も上書きするので、スキルを足しただけの時は使わない。
