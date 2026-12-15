@@ -19,14 +19,16 @@ description: API キー・トークン・パスワード・口座などの秘密
 - 見本は `.env.example` に変数名だけ書く（値は空）
 - コードに直接書かない（テストでも本物のキーを使わない）
 
-## 3. コミット前の3ステップ（毎回・省略しない）
+## 3. コミット前の手順（毎回・省略しない）
 1. `git status` で、生成物（`node_modules/`・`dist/`・`.next/`・`build/` など）や `.env*` が候補に入っていないか見る
-2. 秘密が混ざっていないか探す（何も出なければ OK）:
+2. `git add .`・`git add -A` は使わず、ファイルを1つずつ指定して add する
+3. add した中身を Gitleaks で検査する（値は表示されない。ファイル名と行番号だけ）:
    ```sh
-   git diff --cached | grep -nEi '(api[_-]?key|secret|token|password|passwd|private[_-]?key|BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{12,})'
+   ~/dotfiles/claude/skills/secret-guard/gitleaks-staged.sh
    ```
-   変数名だけ当たった時は、値が入っていないことを目で確かめる
-3. `git add .`・`git add -A` は使わず、ファイルを1つずつ指定して add する
+   - `OK` → commit してよい
+   - `要確認` → commit せず、出たファイル名と行をボスに伝える（その行は開かない）。バイナリ扱いのファイルも要確認で止まる
+   - `検査エラー` → commit しない（Gitleaks が無い時は `brew install gitleaks` をボスに頼む）
 
 ## 4. もし漏れたら
 - 消して上書きコミットしても履歴に残る。隠さず、すぐボスに伝える
