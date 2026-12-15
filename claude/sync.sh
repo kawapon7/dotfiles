@@ -28,7 +28,7 @@ link_skills() {
     [ "$name" = "codex" ] && continue
     ln -sfn "${s%/}" "$HOME/.codex/skills/$name"
   done
-  ln -sfn "$REPO_DIR/CLAUDE.md" "$HOME/.codex/AGENTS.md"
+  ln -sfn "$REPO_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"
 }
 
 case "${1:-}" in

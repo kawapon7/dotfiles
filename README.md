@@ -6,7 +6,8 @@ Mac mini と MacBook Air で共有する設定ファイル。
 
 | ファイル | 同期方式 | 備考 |
 |---|---|---|
-| `CLAUDE.md` | シンボリックリンク | `~/.claude/CLAUDE.md` から参照。編集は即座に両方へ反映される（要 push/pull） |
+| `CLAUDE.md` | シンボリックリンク | `~/.claude/CLAUDE.md` から参照。Claude Code だけの決まり。1行目で `AGENTS.md` を取り込む。編集は即座に両方へ反映される（要 push/pull） |
+| `AGENTS.md` | シンボリックリンク | 共通ルールの原本。`~/.codex/AGENTS.md` から参照（Claude Code は上の取り込みで読む） |
 | `settings.json` | コピー | Claude Code 自身が書き換えるため、`sync.sh` で明示的にやり取りする |
 
 ### 新しいマシンでの初回セットアップ
@@ -47,12 +48,16 @@ cd ~/dotfiles && git pull && ./claude/sync.sh pull
 
 ## Codex のグローバル指示
 
-`claude/CLAUDE.md` を Claude Code と共用する。`~/.codex/AGENTS.md` からシンボリックリンクで参照する。
+共通ルールは `claude/AGENTS.md`。Codex は `~/.codex/AGENTS.md` からシンボリックリンクで参照し、
+Claude Code は `claude/CLAUDE.md` の1行目 `@~/dotfiles/claude/AGENTS.md` で取り込む。
+`claude/CLAUDE.md` には Claude Code だけの決まりを置く。
 ホーム直下（`~/AGENTS.md`）には置かない（Claude Code が全フォルダで CLAUDE.md と二重に読むため）。
 
 ```bash
-ln -sfn ~/dotfiles/claude/CLAUDE.md ~/.codex/AGENTS.md
+ln -sfn ~/dotfiles/claude/AGENTS.md ~/.codex/AGENTS.md
 ```
+
+（`./claude/sync.sh skills` でも張られる）
 
 ## スキルの共有（Claude と Codex）
 
