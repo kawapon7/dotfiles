@@ -32,7 +32,7 @@
 
 ## 4. Codex が読む時の読み替え（Claude Code は読み飛ばしてよい）
 このファイルは Codex も `~/.codex/AGENTS.md` として読む。Claude 専用の言葉は次のように読み替える。
-- `/clear` → 今のスレッドを閉じて新しいスレッドを立てる。1タスク1スレッド。区切りで PROGRESS.md を更新してから閉じる。
+- `/clear` は、トークン消費を抑えるために会話のコンテキストをリセットすることを目的とする。作業の引き継ぎには PROGRESS.md を使用する。スレッドの作成・終了・アーカイブは、ユーザーが明示的に指示した場合のみ行う。
 - サブエージェント・ScheduleWakeup・スキルの「Using ...」宣言 → そのまま Codex の同等の機能に読み替える。無ければ無視してよい。
 - スキル: `progress`・`right-size`・`secret-guard` は Codex にも共有済み（`~/.codex/skills/`）。着手時は right-size、git や秘密情報に触れる時は secret-guard を使う。
 - フォルダの `AGENTS.md` があれば先に読む。`CLAUDE.md` は Claude 用なので読まなくてよい。
